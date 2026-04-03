@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egavalliamman Enterprises — Civil Material Suppliers,Gummidipoondi, Chennai</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0F172A;--navy2:#1E293B;--navy3:#162032;
+    --gold:#F59E0B;--gold-light:#FCD34D;--gold-pale:#FFFBEB;
+    --gold-dim:#92400E;--gold-muted:#FEF3C7;
+    --white:#fff;--cream:#F8FAFC;
+    --text-muted:#94A3B8;--text-mid:#CBD5E1;--border:#1E3A5F;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--navy)}
+  ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+  /* ── NAV ── */
+  nav{
+    background:var(--navy);
+    padding:0 6%;
+    display:flex;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:200;
+    height:72px;
+    border-bottom:1px solid rgba(245,158,11,.2);
+  }
+  .logo-wrap{display:flex;align-items:center;gap:14px}
+  .logo-mark{
+    width:42px;height:42px;
+    background:var(--gold);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);
+    letter-spacing:-1px;flex-shrink:0;
+  }
+  .logo-text{line-height:1.2}
+  .logo-name{
+    font-family:'Syne',sans-serif;font-size:15px;font-weight:700;
+    color:var(--white);letter-spacing:-.3px;
+  }
+  .logo-sub{font-size:10px;font-weight:500;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:36px;list-style:none}
+  .nav-links a{
+    color:var(--text-mid);text-decoration:none;
+    font-size:13px;font-weight:500;letter-spacing:.3px;
+    transition:color .2s;position:relative;padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:0;left:0;
+    width:0;height:1.5px;background:var(--gold);
+    transition:width .25s;
+  }
+  .nav-links a:hover{color:var(--white)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    background:var(--gold);color:var(--navy);
+    padding:10px 24px;border-radius:6px;
+    font-size:13px;font-weight:700;border:none;cursor:pointer;
+    letter-spacing:.3px;font-family:'Plus Jakarta Sans',sans-serif;
+    transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+  /* ── HERO ── */
+  .hero{
+    background:var(--navy);
+    padding:100px 6% 90px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;
+    position:relative;overflow:hidden;min-height:92vh;
+  }
+  /* Geometric background lines */
+  .hero::before{
+    content:'';position:absolute;
+    top:-120px;right:-120px;
+    width:520px;height:520px;
+    border:1px solid rgba(245,158,11,.07);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero::after{
+    content:'';position:absolute;
+    top:-60px;right:-60px;
+    width:380px;height:380px;
+    border:1px solid rgba(245,158,11,.05);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-lines{
+    position:absolute;left:0;top:0;width:100%;height:100%;
+    background:repeating-linear-gradient(
+      90deg,
+      transparent,transparent 79px,
+      rgba(245,158,11,.03) 79px,rgba(245,158,11,.03) 80px
+    );
+    pointer-events:none;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(245,158,11,.1);
+    border:1px solid rgba(245,158,11,.25);
+    color:var(--gold);
+    font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+    padding:7px 16px;border-radius:30px;margin-bottom:28px;
+  }
+  .hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+  .hero h1{
+    font-family:'Syne',sans-serif;
+    font-size:clamp(36px,4.5vw,62px);
+    color:var(--white);
+    line-height:1.1;
+    letter-spacing:-2px;
+    margin-bottom:24px;
+    font-weight:800;
+  }
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero h1 span{
+    display:block;font-size:clamp(18px,2vw,28px);
+    color:var(--text-muted);font-weight:400;
+    letter-spacing:-1px;margin-top:8px;
+  }
+  .hero-desc{
+    color:var(--text-muted);font-size:16px;line-height:1.8;
+    margin-bottom:40px;max-width:500px;font-weight:300;
+  }
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+  .btn-gold{
+    background:var(--gold);color:var(--navy);
+    padding:14px 32px;border-radius:6px;
+    font-size:14px;font-weight:700;border:none;cursor:pointer;
+    letter-spacing:.2px;font-family:'Plus Jakarta Sans',sans-serif;
+    transition:all .2s;
+  }
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+  .btn-ghost{
+    background:transparent;color:var(--white);
+    padding:14px 32px;border-radius:6px;
+    font-size:14px;font-weight:600;
+    border:1.5px solid rgba(255,255,255,.2);cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    transition:all .2s;
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{
+    display:flex;gap:0;
+    border:1px solid rgba(245,158,11,.15);
+    border-radius:10px;overflow:hidden;
+  }
+  .hero-stat{
+    flex:1;padding:20px 24px;
+    border-right:1px solid rgba(245,158,11,.1);
+    background:rgba(245,158,11,.04);
+  }
+  .hero-stat:last-child{border-right:none}
+  .hero-stat strong{
+    display:block;
+    font-family:'Syne',sans-serif;
+    font-size:30px;font-weight:800;
+    color:var(--gold);letter-spacing:-1px;line-height:1;margin-bottom:4px;
+  }
+  .hero-stat small{font-size:11px;color:var(--text-muted);font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+
+  /* HERO RIGHT */
+  .hero-right{position:relative;z-index:1}
+  .stock-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(245,158,11,.2);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .stock-header{
+    background:rgba(245,158,11,.08);
+    border-bottom:1px solid rgba(245,158,11,.15);
+    padding:16px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .stock-header-left{display:flex;align-items:center;gap:10px}
+  .stock-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite}
+  .stock-title{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+  .stock-time{font-size:11px;color:var(--text-muted)}
+  .stock-items{padding:8px 0}
+  .stock-row{
+    display:flex;align-items:center;gap:14px;
+    padding:13px 20px;
+    border-bottom:1px solid rgba(255,255,255,.04);
+    transition:background .15s;cursor:default;
+  }
+  .stock-row:last-child{border-bottom:none}
+  .stock-row:hover{background:rgba(245,158,11,.05)}
+  .stock-icon{
+    width:38px;height:38px;border-radius:8px;
+    background:rgba(245,158,11,.1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex-shrink:0;
+  }
+  .stock-info{flex:1}
+  .stock-info strong{display:block;font-size:13px;font-weight:600;color:var(--white);margin-bottom:2px}
+  .stock-info small{font-size:11px;color:var(--text-muted)}
+  .stock-price-col{text-align:right}
+  .stock-price{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--gold);display:block}
+  .stock-avail{
+    display:inline-block;
+    background:rgba(34,197,94,.15);color:#4ADE80;
+    font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;margin-top:2px;
+  }
+  .stock-footer{
+    background:rgba(245,158,11,.06);
+    border-top:1px solid rgba(245,158,11,.15);
+    padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .stock-footer span{font-size:11px;color:var(--text-muted)}
+  .stock-cta{
+    font-size:11px;font-weight:700;color:var(--gold);
+    text-decoration:none;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;
+    background:none;border:none;font-family:'Plus Jakarta Sans',sans-serif;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap{
+    background:var(--gold);
+    padding:12px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee-track{display:inline-block;animation:scroll 22s linear infinite;will-change:transform}
+  .marquee-track span{
+    font-size:12px;font-weight:700;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--navy);margin:0 32px;
+  }
+  .marquee-track .sep{opacity:.4;margin:0 8px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ── SECTIONS ── */
+  section{padding:88px 6%}
+  .section-eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:3px;
+    text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  }
+  .section-eyebrow::before{content:'';display:block;width:28px;height:1.5px;background:var(--gold)}
+  .section-title{
+    font-family:'Syne',sans-serif;
+    font-size:clamp(28px,3.5vw,44px);
+    color:var(--navy);line-height:1.15;
+    letter-spacing:-1.5px;font-weight:800;
+    margin-bottom:16px;
+  }
+  .section-sub{color:#64748B;font-size:16px;line-height:1.8;max-width:560px;font-weight:300}
+
+  /* ── PRODUCTS ── */
+  .products{background:var(--white)}
+  .products-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:52px;flex-wrap:wrap}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+  .product-card{
+    border:1px solid #E2E8F0;
+    border-radius:12px;overflow:hidden;
+    transition:all .25s;cursor:pointer;
+    background:var(--cream);
+  }
+  .product-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--gold);
+    box-shadow:0 16px 40px rgba(245,158,11,.12);
+  }
+  .product-img{
+    height:130px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:52px;
+    background:linear-gradient(135deg,#EFF6FF,#DBEAFE);
+    position:relative;
+  }
+  .product-card:nth-child(2) .product-img{background:linear-gradient(135deg,#FFF7ED,#FED7AA)}
+  .product-card:nth-child(3) .product-img{background:linear-gradient(135deg,#F0FDF4,#BBF7D0)}
+  .product-card:nth-child(4) .product-img{background:linear-gradient(135deg,#FFF1F2,#FFE4E6)}
+  .product-card:nth-child(5) .product-img{background:linear-gradient(135deg,#F5F3FF,#DDD6FE)}
+  .product-card:nth-child(6) .product-img{background:linear-gradient(135deg,#ECFDF5,#A7F3D0)}
+  .product-card:nth-child(7) .product-img{background:linear-gradient(135deg,#FFFBEB,#FDE68A)}
+  .product-card:nth-child(8) .product-img{background:linear-gradient(135deg,#EFF6FF,#BAE6FD)}
+  .product-body{padding:18px 20px}
+  .product-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:-.3px}
+  .product-desc{font-size:12px;color:#64748B;line-height:1.65;margin-bottom:14px}
+  .product-footer{display:flex;align-items:center;justify-content:space-between}
+  .product-price{
+    font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
+    color:var(--gold-dim);
+  }
+  .product-arrow{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--gold-muted);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:var(--gold-dim);
+    transition:all .2s;
+  }
+  .product-card:hover .product-arrow{background:var(--gold);color:var(--navy)}
+
+  /* ── WHY US ── */
+  .why{background:var(--navy)}
+  .why .section-title{color:var(--white)}
+  .why .section-sub{color:var(--text-muted)}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,158,11,.1);border-radius:12px;overflow:hidden;margin-top:52px}
+  .why-card{
+    background:var(--navy3);
+    padding:36px 32px;
+    transition:background .2s;
+  }
+  .why-card:hover{background:#1a2d48}
+  .why-icon-wrap{
+    width:52px;height:52px;border-radius:10px;
+    background:rgba(245,158,11,.1);
+    border:1px solid rgba(245,158,11,.2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;margin-bottom:20px;
+  }
+  .why-card h3{
+    font-family:'Syne',sans-serif;font-size:17px;font-weight:700;
+    color:var(--white);letter-spacing:-.3px;margin-bottom:10px;
+  }
+  .why-card p{font-size:13px;color:var(--text-muted);line-height:1.75;font-weight:300}
+  .why-num{
+    font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+    color:rgba(245,158,11,.3);letter-spacing:2px;margin-bottom:12px;
+  }
+
+  /* ── PROCESS ── */
+  .process{background:var(--cream)}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:56px;position:relative}
+  .process-steps::before{
+    content:'';position:absolute;top:36px;left:12%;right:12%;
+    height:1px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px);
+    z-index:0;
+  }
+  .step{text-align:center;position:relative;z-index:1}
+  .step-num{
+    width:72px;height:72px;border-radius:50%;
+    background:var(--navy);
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gold);
+    margin:0 auto 20px;
+  }
+  .step h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;letter-spacing:-.2px}
+  .step p{font-size:12px;color:#64748B;line-height:1.7;font-weight:300}
+
+  /* ── CONTACT ── */
+  .contact{background:var(--navy)}
+  .contact .section-title{color:var(--white)}
+  .contact .section-sub{color:var(--text-muted)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px;align-items:start}
+  .contact-form{display:flex;flex-direction:column;gap:14px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field-wrap{display:flex;flex-direction:column;gap:6px}
+  .field-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)}
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:8px;padding:13px 16px;
+    color:var(--white);
+    font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;
+    outline:none;transition:border .2s;width:100%;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder{color:#475569}
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.04)}
+  .contact-form select option{background:#1E293B;color:var(--white)}
+  .contact-form textarea{height:110px;resize:none}
+  .submit-btn{
+    background:var(--gold);color:var(--navy);
+    border:none;padding:15px 32px;border-radius:8px;
+    font-size:14px;font-weight:700;cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.2px;
+    transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .submit-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+  .form-success{color:#4ADE80;font-size:13px;text-align:center;display:none;padding:10px;background:rgba(34,197,94,.08);border-radius:8px;border:1px solid rgba(34,197,94,.2)}
+
+  /* CONTACT INFO */
+  .info-list{display:flex;flex-direction:column;gap:28px}
+  .info-item{display:flex;gap:18px;align-items:flex-start}
+  .info-icon-wrap{
+    width:48px;height:48px;flex-shrink:0;
+    background:rgba(245,158,11,.1);
+    border:1px solid rgba(245,158,11,.2);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .info-text h4{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .info-text p{font-size:13px;color:var(--text-muted);line-height:1.8;font-weight:300}
+  .coverage-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .cov-tag{
+    font-size:11px;font-weight:500;
+    background:rgba(245,158,11,.1);
+    border:1px solid rgba(245,158,11,.15);
+    color:var(--gold-light);
+    padding:4px 10px;border-radius:20px;
+  }
+
+  /* ── FOOTER ── */
+  footer{
+    background:#080F1C;
+    padding:28px 6%;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+    border-top:1px solid rgba(245,158,11,.12);
+  }
+  .footer-left{display:flex;align-items:center;gap:14px}
+  .footer-logo{width:34px;height:34px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--navy)}
+  footer p{color:#334155;font-size:12px}
+  .footer-links{display:flex;gap:24px}
+  .footer-links a{color:#334155;text-decoration:none;font-size:12px;transition:color .2s}
+  .footer-links a:hover{color:var(--gold)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr;min-height:auto;padding:72px 6%}
+    .hero-right{display:none}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .process-steps{grid-template-columns:1fr 1fr}
+    .process-steps::before{display:none}
+    nav .nav-links{display:none}
+  }
+  @media(max-width:600px){
+    .why-grid{grid-template-columns:1fr}
+    .products-header{flex-direction:column;align-items:flex-start}
+    footer{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <div class="logo-mark">E</div>
+    <div class="logo-text">
+      <div class="logo-name">Egavalliamman Enterprises</div>
+      <div class="logo-sub">Civil Material Suppliers</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Trusted Since 2005 &nbsp;·&nbsp; Chennai, Tamil Nadu</div>
+    <h1>
+      Your <em>Premier</em><br>Civil Material<br>
+      <span>Supplier in Chennai</span>
+    </h1>
+    <p class="hero-desc">One-stop destination for cement, steel, sand, bricks and all civil construction materials. Fast same-day delivery across Chennai and surrounding districts.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request a Quote →</button>
+      <button class="btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><small>Projects Supplied</small></div>
+      <div class="hero-stat"><strong>20+</strong><small>Years Experience</small></div>
+      <div class="hero-stat"><strong>50+</strong><small>Material Types</small></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stock-card">
+      <div class="stock-header">
+        <div class="stock-header-left"><div class="stock-dot"></div><span class="stock-title">Live Stock Overview</span></div>
+        <span class="stock-time">Updated Today</span>
+      </div>
+      <div class="stock-items">
+        <div class="stock-row">
+          <div class="stock-icon">🏗️</div>
+          <div class="stock-info"><strong>OPC 53 Grade Cement</strong><small>Ultratech · Dalmia · Ramco</small></div>
+          <div class="stock-price-col"><span class="stock-price">₹400/bag</span><span class="stock-avail">In Stock</span></div>
+        </div>
+        <div class="stock-row">
+          <div class="stock-icon">⚙️</div>
+          <div class="stock-info"><strong>TMT Steel Bars</strong><small>Fe 500 / Fe 550 Grade</small></div>
+          <div class="stock-price-col"><span class="stock-price">₹72/kg</span><span class="stock-avail">In Stock</span></div>
+        </div>
+        <div class="stock-row">
+          <div class="stock-icon">🪨</div>
+          <div class="stock-info"><strong>M-Sand / River Sand</strong><small>40mm · 20mm · 10mm</small></div>
+          <div class="stock-price-col"><span class="stock-price">₹2,800/ton</span><span class="stock-avail">In Stock</span></div>
+        </div>
+        <div class="stock-row">
+          <div class="stock-icon">🧱</div>
+          <div class="stock-info"><strong>Clay Bricks</strong><small>Wire-cut / First Class</small></div>
+          <div class="stock-price-col"><span class="stock-price">₹9/piece</span><span class="stock-avail">In Stock</span></div>
+        </div>
+        <div class="stock-row">
+          <div class="stock-icon">🪵</div>
+          <div class="stock-info"><strong>Rough Stone Aggregate</strong><small>20mm / 40mm / GSB</small></div>
+          <div class="stock-price-col"><span class="stock-price">₹1,200/ton</span><span class="stock-avail">In Stock</span></div>
+        </div>
+      </div>
+      <div class="stock-footer">
+        <span>Prices subject to market change</span>
+        <button class="stock-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Best Price →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Cement</span><span class="sep">✦</span>
+    <span>TMT Steel Bars</span><span class="sep">✦</span>
+    <span>River Sand</span><span class="sep">✦</span>
+    <span>M-Sand</span><span class="sep">✦</span>
+    <span>Clay Bricks</span><span class="sep">✦</span>
+    <span>AAC Blocks</span><span class="sep">✦</span>
+    <span>Aggregate</span><span class="sep">✦</span>
+    <span>Plastering Sand</span><span class="sep">✦</span>
+    <span>PVC Pipes</span><span class="sep">✦</span>
+    <span>Waterproofing</span><span class="sep">✦</span>
+    <span>Hollow Blocks</span><span class="sep">✦</span>
+    <span>Roofing Sheets</span><span class="sep">✦</span>
+    <span>Cement</span><span class="sep">✦</span>
+    <span>TMT Steel Bars</span><span class="sep">✦</span>
+    <span>River Sand</span><span class="sep">✦</span>
+    <span>M-Sand</span><span class="sep">✦</span>
+    <span>Clay Bricks</span><span class="sep">✦</span>
+    <span>AAC Blocks</span><span class="sep">✦</span>
+    <span>Aggregate</span><span class="sep">✦</span>
+    <span>Plastering Sand</span><span class="sep">✦</span>
+    <span>Waterproofing</span><span class="sep">✦</span>
+    <span>Hollow Blocks</span><span class="sep">✦</span>
+    <span>Roofing Sheets</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-eyebrow">What We Supply</div>
+      <div class="section-title">Complete Range of<br>Civil Materials</div>
+    </div>
+    <div class="section-sub">From foundation to finishing, we stock everything your construction project needs — delivered fast.</div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">🏗️</div>
+      <div class="product-body">
+        <div class="product-name">Cement</div>
+        <div class="product-desc">OPC 53 & 43Grade,PPC from Ultratech,Zuari, Ramco and Chettinad brands.</div>
+        <div class="product-footer"><span class="product-price">₹400 – 430/bag</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">⚙️</div>
+      <div class="product-body">
+        <div class="product-name">TMT Steel Bars</div>
+        <div class="product-desc">Fe 500 & Fe 550 grade bars in all diameters. Reliable strength for RCC structures.</div>
+        <div class="product-footer"><span class="product-price">₹70 – 75/kg</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🪨</div>
+      <div class="product-body">
+        <div class="product-name">Sand & Aggregate</div>
+        <div class="product-desc">River sand, M-Sand, P-Sand, 20mm / 40mm crush stones and GSB material.</div>
+        <div class="product-footer"><span class="product-price">₹1,200 – 2,800/ton</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🧱</div>
+      <div class="product-body">
+        <div class="product-name">Bricks & Blocks</div>
+        <div class="product-desc">First-class clay bricks, hollow concrete blocks, solid blocks and AAC blocks.</div>
+        <div class="product-footer"><span class="product-price">₹8 – 12/piece</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🔩</div>
+      <div class="product-body">
+        <div class="product-name">Binding Wire & Mesh</div>
+        <div class="product-desc">18-gauge binding wire, welded wire mesh and chicken wire for all construction use.</div>
+        <div class="product-footer"><span class="product-price">Bulk Available</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🛢️</div>
+      <div class="product-body">
+        <div class="product-name">Waterproofing Products</div>
+        <div class="product-desc">Dr. Fixit, SikaProof coatings, admixtures and sealants for basement and terrace.</div>
+        <div class="product-footer"><span class="product-price">Multiple Brands</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🪵</div>
+      <div class="product-body">
+        <div class="product-name">Shuttering & Roofing</div>
+        <div class="product-desc">Shuttering plywood, props, AC sheets, Mangalore tiles and steel formwork plates.</div>
+        <div class="product-footer"><span class="product-price">On Request</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">💧</div>
+      <div class="product-body">
+        <div class="product-name">PVC Pipes & Fittings</div>
+        <div class="product-desc">Ashirvad, Supreme and Finolex brand PVC, CPVC and SWR plumbing pipes.</div>
+        <div class="product-footer"><span class="product-price">All Sizes</span><div class="product-arrow">→</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div style="text-align:center">
+    <div class="section-eyebrow" style="justify-content:center">Why Choose Us</div>
+    <div class="section-title" style="color:var(--white)">Built on Trust.<br>Delivered with Precision.</div>
+    <div class="section-sub" style="margin:0 auto;text-align:center">Over two decades of supplying quality materials to homes, apartments, commercial buildings and infrastructure projects across Chennai.</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-icon-wrap">🚚</div>
+      <h3>Same-Day Delivery</h3>
+      <p>Orders placed before 11 AM get delivered the same day within Chennai and suburbs. Bulk orders handled on priority.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-icon-wrap">✅</div>
+      <h3>Quality Assured</h3>
+      <p>We stock only ISI-marked and BIS-certified materials. Every batch is fully traceable back to the manufacturer.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-icon-wrap">💰</div>
+      <h3>Competitive Pricing</h3>
+      <p>Direct manufacturer tie-ups allow us to pass on better prices to you. No hidden charges, no surprises.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-icon-wrap">📦</div>
+      <h3>Bulk & Retail Supply</h3>
+      <p>Whether you're building a single home or a multi-storey complex — we cater to all project scales.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">05</div>
+      <div class="why-icon-wrap">🤝</div>
+      <h3>Credit Facility</h3>
+      <p>Flexible payment terms and credit options available for contractors, builders and long-term clients.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">06</div>
+      <div class="why-icon-wrap">📞</div>
+      <h3>Expert Support</h3>
+      <p>Our experienced team helps you estimate quantities and choose the right materials for your project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="section-eyebrow" style="justify-content:center">How It Works</div>
+    <div class="section-title" style="text-align:center">Order in 4 Simple Steps</div>
+    <div class="section-sub" style="margin:0 auto;text-align:center">Fast, transparent and hassle-free ordering process designed for busy contractors and homeowners alike.</div>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Send Enquiry</h3>
+      <p>Call, WhatsApp or fill our online form with your material requirements and site address.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Get Quote</h3>
+      <p>Our team sends you the best price and availability confirmation within 2 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Confirm Order</h3>
+      <p>Approve the quote and confirm delivery date. Flexible payment — advance or credit.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Delivery to Site</h3>
+      <p>Materials delivered directly to your construction site, on time and in full quantity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-eyebrow">Get In Touch</div>
+  <div class="section-title">Request a Quote<br>or Place an Order</div>
+  <div class="section-sub">Fill in your requirements and our team will get back to you with the best price and availability within 2 hours.</div>
+  <div class="contact-grid">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field-wrap">
+          <label class="field-label">Your Name</label>
+          <input type="text" placeholder="Full name" required>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label">Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Project / Site Location</label>
+        <input type="text" placeholder="Area, Gummidipoondi, Chennai">
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Material Required</label>
+        <select>
+          <option value="" disabled selected>Select material</option>
+          <option>Cement</option>
+          <option>TMT Steel Bars</option>
+          <option>Sand / M-Sand</option>
+          <option>Bricks / Blocks</option>
+          <option>Aggregate / Crush Stone</option>
+          <option>PVC Pipes & Fittings</option>
+          <option>Waterproofing Products</option>
+          <option>Multiple Materials</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Quantity Required</label>
+        <input type="text" placeholder="e.g. 200 bags, 10 tons">
+      </div>
+      <div class="field-wrap">
+        <label class="field-label">Additional Notes</label>
+        <textarea placeholder="Any specific requirements or message..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Enquiry <span>→</span></button>
+      <div class="form-success" id="form-success">✓ Enquiry sent! We'll contact you within 2 hours.</div>
+    </form>
+    <div class="info-list">
+      <div class="info-item">
+        <div class="info-icon-wrap">📍</div>
+        <div class="info-text">
+          <h4>Our Location</h4>
+          <p>Egavalliamman Enterprises<br>GNT Road<br>Samyreddy kandigai<br>Gummidipoondi- 601 201,</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">📞</div>
+        <div class="info-text">
+          <h4>Call / WhatsApp</h4>
+          <p>+91 9941737555<br>+91 9994333184<br>Mon – Sun: 7:00 AM – 8:00 PM<br></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">✉️</div>
+        <div class="info-text">
+          <h4>Email Us</h4>
+          <p>orders@egavalliamman.in<br>enquiry@egavalliamman.in</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon-wrap">🚚</div>
+        <div class="info-text">
+          <h4>Delivery Coverage</h4>
+          <div class="coverage-tags">
+            <span class="cov-tag">Guummidipoondi</span>
+            <span class="cov-tag">Chennai</span>
+            <span class="cov-tag">Avadi</span>
+            <span class="cov-tag">Tada</span>
+            <span class="cov-tag">Elavur</span>
+            <span class="cov-tag">Ambattur</span>
+            <span class="cov-tag">Madharpakam</span>
+            <span class="cov-tag">Tiruvallur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">E</div>
+    <p>© 2025 Egavalliamman Enterprises · GST: 33AAEFL7813N1Z21Z2</p>
+  </div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Sitemap</a>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const s=document.getElementById('form-success');
+  s.style.display='block';
+  e.target.reset();
+  setTimeout(()=>{s.style.display='none'},6000);
+}
+</script>
+</body>
+</html>
